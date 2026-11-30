@@ -83,7 +83,7 @@ window.SSA_CLASSES = [
   {
     slug: 'pelatihan-overhaul-batch-december',
     title: 'Pelatihan Overhaul Batch December',
-    status: 'dibuka',
+    status: 'ditutup',
     summary: 'Tingkatkan kemampuan teknis dalam melakukan pekerjaan overhaul mesin.',
     description: [],
     category: 'otomotif',
@@ -106,7 +106,7 @@ window.SSA_CLASSES = [
   {
     slug: 'annual-plan-budgeting-bengkel-2027',
     title: 'Annual Plan & Budgeting Bengkel 2027',
-    status: 'dibuka',
+    status: 'ditutup',
     summary: 'Pelajari penyusunan rencana kerja dan anggaran tahunan untuk operasional bengkel.',
     description: [],
     category: 'otomotif',
@@ -129,7 +129,7 @@ window.SSA_CLASSES = [
   {
     slug: 'becoming-an-effective-leader',
     title: 'Becoming an Effective Leader',
-    status: 'dibuka',
+    status: 'ditutup',
     summary: 'Latihan praktis untuk mengembangkan kemampuan memimpin, delegasi, komunikasi, dan pengambilan keputusan.',
     description: [],
     category: 'leadership',
