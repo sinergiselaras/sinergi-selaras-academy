@@ -235,6 +235,35 @@ src="https://www.facebook.com/tr?id=1007602018357130&ev=PageView&noscript=1"
       </div>
     </section>
 
+    <!-- 6. WORKSHOP TECHNICIAN ASSESSMENT -->
+    <section class="section technician-assessment" id="workshop-technician-assessment" aria-labelledby="technician-assessment-title">
+      <div class="container">
+        <div class="technician-assessment__intro">
+          <p class="technician-assessment__eyebrow">Workshop Technician Assessment</p>
+          <h2 id="technician-assessment-title">Ukur Kompetensi Teknisi Bengkel Anda</h2>
+          <p>Assessment ini membantu memetakan kompetensi teknisi dari aspek teknis dan profesional. Isi penilaian berdasarkan kemampuan dan kondisi aktual.</p>
+        </div>
+        <div class="technician-assessment__panel">
+          <div class="technician-assessment__panel-head">
+            <span class="technician-assessment__label">COMPETENCY GRADING ASSESSMENT</span>
+            <span class="technician-assessment__secure">Formulir online</span>
+          </div>
+          <iframe
+            data-tally-src="https://tally.so/embed/X5xgaL?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
+            loading="lazy"
+            title="Workshop Technician Competency Grading Assessment"
+            width="100%"
+            height="1400"
+            frameborder="0"
+            marginheight="0"
+            marginwidth="0"
+            style="border:0;">
+          </iframe>
+        </div>
+        <p class="technician-assessment__note">Jawaban dikirim langsung ke sistem assessment Sinergi Selaras Academy.</p>
+      </div>
+    </section>
+
     <!-- 6. KELAS PUBLIK (dari assets/data/classes-data.js) -->
     <section class="section" id="kelas-publik" aria-labelledby="kelas-judul">
       <div class="container">
@@ -364,6 +393,19 @@ src="https://www.facebook.com/tr?id=1007602018357130&ev=PageView&noscript=1"
   <script src="/assets/data/media-data.js?v=3" defer></script>
   <script src="/assets/js/classes.js?v=3" defer></script>
   <script src="/assets/js/main.js?v=3" defer></script>
+  <script>
+    (function () {
+      var embedScript = document.createElement("script");
+      embedScript.src = "https://tally.so/widgets/embed.js";
+      embedScript.async = true;
+      embedScript.onload = function () {
+        if (window.Tally && typeof window.Tally.loadEmbeds === "function") {
+          window.Tally.loadEmbeds();
+        }
+      };
+      document.body.appendChild(embedScript);
+    })();
+  </script>
   <script src="/assets/js/pixel.js?v=4" defer></script>
 </body>
 </html>
