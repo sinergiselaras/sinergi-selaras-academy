@@ -249,3 +249,24 @@ html:has(.jump){scroll-padding-top:calc(var(--header-h) + 78px)}
   .international-documentation .doc-grid__btn img{aspect-ratio:16/10}
 }
 @media(prefers-reduced-motion:reduce){.international-documentation .doc-grid__item{transition:none}}
+
+
+/* International banner and its documentation are one continuous section */
+.international-banner__gallery{margin-top:clamp(1.35rem,1rem + 1.2vw,2rem);padding-bottom:.5rem}
+.international-banner__gallery-label{margin:0 0 1rem;color:#315783;font-size:.7rem;font-weight:750;letter-spacing:.14em;line-height:1.5}
+.international-banner__gallery .doc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;column-width:auto;column-gap:0}
+.international-banner__gallery .doc-grid__item{min-width:0;margin:0;padding:.65rem .65rem 1rem;border:1px solid #E2EAF5;border-radius:18px;background:#fff;box-shadow:0 8px 28px rgba(3,16,95,.055);break-inside:avoid;transition:transform .2s ease,box-shadow .2s ease}
+.international-banner__gallery .doc-grid__item:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(3,16,95,.11)}
+.international-banner__gallery .doc-grid__btn{overflow:hidden;border-radius:12px;background:#EAF1FA}
+.international-banner__gallery .doc-grid__btn img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.international-banner__gallery .doc-grid figcaption{padding:.8rem .25rem 0;color:#15264B;font-size:.94rem;font-weight:700;line-height:1.45}
+.international-banner__gallery .doc-grid__location{margin-top:.45rem;color:#3266A8;font-size:.7rem;letter-spacing:.1em}
+@media(max-width:820px){.international-banner__gallery .doc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}}
+@media(max-width:560px){
+  .international-banner__gallery{margin-top:1.35rem}
+  .international-banner__gallery-label{font-size:.64rem;letter-spacing:.1em;margin-bottom:.8rem}
+  .international-banner__gallery .doc-grid{grid-template-columns:minmax(0,1fr);gap:.9rem}
+  .international-banner__gallery .doc-grid__item{padding:.55rem .55rem .85rem;border-radius:15px}
+  .international-banner__gallery .doc-grid__btn img{aspect-ratio:16/10}
+}
+@media(prefers-reduced-motion:reduce){.international-banner__gallery .doc-grid__item{transition:none}}
