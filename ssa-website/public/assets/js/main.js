@@ -174,6 +174,54 @@
     }
   }
 
+
+  /* ---------- Filter bahasa pada indeks artikel ---------- */
+  function initArticleLanguageFilter() {
+    var root = document.querySelector('[data-article-language-filter]');
+    var list = document.querySelector('[data-article-list]');
+    if (!root || !list) return;
+    var buttons = root.querySelectorAll('[data-article-filter]');
+    var cards = list.querySelectorAll('[data-article-language]');
+    var empty = document.querySelector('[data-article-empty]');
+    var status = root.querySelector('[data-article-language-status]');
+    var back = document.querySelector('[data-article-back-to-id]');
+    var labels = { id: 'Menampilkan artikel berbahasa Indonesia', en: 'Showing articles in English' };
+
+    function applyLanguage(language) {
+      var visible = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var match = cards[i].getAttribute('data-article-language') === language;
+        cards[i].hidden = !match;
+        if (match) visible++;
+      }
+      for (var j = 0; j < buttons.length; j++) {
+        var active = buttons[j].getAttribute('data-article-filter') === language;
+        buttons[j].classList.toggle('is-active', active);
+        buttons[j].setAttribute('aria-pressed', active ? 'true' : 'false');
+      }
+      if (empty) empty.hidden = visible > 0;
+      if (status) status.textContent = labels[language] || labels.id;
+      var counts = root.querySelectorAll('[data-article-count]');
+      for (var k = 0; k < counts.length; k++) {
+        var key = counts[k].getAttribute('data-article-count');
+        var total = 0;
+        for (var n = 0; n < cards.length; n++) {
+          if (cards[n].getAttribute('data-article-language') === key) total++;
+        }
+        counts[k].textContent = String(total);
+      }
+      list.hidden = visible === 0;
+    }
+
+    for (var b = 0; b < buttons.length; b++) {
+      buttons[b].addEventListener('click', function () {
+        applyLanguage(this.getAttribute('data-article-filter') || 'id');
+      });
+    }
+    if (back) back.addEventListener('click', function () { applyLanguage('id'); });
+    applyLanguage('id');
+  }
+
   /* ---------- Info kontak (halaman Kontak) ---------- */
   function initContactInfo() {
     var box = document.querySelector('[data-contact-info]');
@@ -197,5 +245,5 @@
     if (SSA.upgradeWaLinks) SSA.upgradeWaLinks(box);
   }
 
-  initContactInfo(); initPlaceholders(); initHero(); initVideo(); initGallery(); initDocGalleries(); initClients(); initSteps();
+  initContactInfo(); initPlaceholders(); initHero(); initVideo(); initGallery(); initDocGalleries(); initClients(); initSteps(); initArticleLanguageFilter();
 })();
