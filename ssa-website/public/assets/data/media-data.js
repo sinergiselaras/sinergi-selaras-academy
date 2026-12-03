@@ -71,21 +71,21 @@ window.SSA_MEDIA = {
     },
     {
       id: 'coaching-counseling', approved: false, // MENUNGGU IZIN / memuat logo pihak lain
-      category: 'leadership', sections: ["programs"],
+      category: 'leadership', sections: ["programs", "international"],
       caption: "Effective Coaching & Counseling for Wali Kelas",
       src: '/assets/img/hero/hero-coaching-800.webp', large: '/assets/img/hero/hero-coaching-1600.webp', width: 800, height: 600,
       alt: "Peserta pelatihan Effective Coaching & Counseling berdiskusi di meja kelompok bersama trainer."
     },
     {
       id: 'leader-problem-solver', approved: false, // MENUNGGU IZIN / memuat logo pihak lain
-      category: 'leadership', sections: ["programs"],
+      category: 'leadership', sections: ["programs", "international"],
       caption: "Leader as Problem Solver Level 2",
       src: '/assets/img/gallery/docs-leader-problem-solver-800.webp', large: '/assets/img/gallery/docs-leader-problem-solver-1216.webp', width: 800, height: 421,
       alt: "Dokumentasi kelas Leader as Problem Solver Level 2."
     },
     {
       id: 'trainers-development', approved: false, // MENUNGGU IZIN / memuat logo pihak lain
-      category: 'sdm', sections: ["programs"],
+      category: 'sdm', sections: ["programs", "international"],
       caption: "Trainer Development Program",
       src: '/assets/img/gallery/docs-trainers-development-800.webp', large: '/assets/img/gallery/docs-trainers-development-1280.webp', width: 800, height: 550,
       alt: "Foto bersama peserta Trainers Development Program."
