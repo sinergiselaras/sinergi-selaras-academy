@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="/assets/css/components.css?v=3">
   <link rel="stylesheet" href="/assets/css/home.css?v=3">
   <link rel="stylesheet" href="/assets/css/pages.css?v=3">
-  <link rel="stylesheet" href="/assets/css/articles.css?v=2">
+  <link rel="stylesheet" href="/assets/css/articles.css?v=3">
   <script src="/assets/data/site-data.js?v=3"></script>
   <script src="/assets/js/whatsapp.js?v=3"></script>
   <!-- Meta Pixel Code -->
@@ -67,10 +67,10 @@
     <section class="section" aria-labelledby="artikel-terbaru">
       <div class="container">
         <div class="section__head"><h2 id="artikel-terbaru">Artikel Terbaru</h2><p class="section__lead">Panduan yang dapat digunakan HR, manajer, dan pemimpin tim untuk mengambil keputusan pengembangan kompetensi.</p></div>
-        <div class="article-list">
-          <article class="article-card">
+        <div class="article-language" data-article-language-filter aria-label="Filter artikel berdasarkan bahasa">\n          <div class="article-language__intro"><span class="article-language__eyebrow">PILIH BAHASA ARTIKEL</span><p>Temukan wawasan dalam bahasa yang paling nyaman untuk Anda.</p></div>\n          <div class="article-language__tabs" role="group" aria-label="Bahasa artikel">\n            <button class="article-language__tab is-active" type="button" data-article-filter="id" aria-pressed="true"><span class="article-language__flag" aria-hidden="true">ID</span><span>Indonesia</span><span class="article-language__count" data-article-count="id">4</span></button>\n            <button class="article-language__tab" type="button" data-article-filter="en" aria-pressed="false"><span class="article-language__flag" aria-hidden="true">EN</span><span>English</span><span class="article-language__count" data-article-count="en">0</span></button>\n          </div>\n          <p class="article-language__status" data-article-language-status aria-live="polite">Menampilkan artikel berbahasa Indonesia</p>\n        </div>\n        <div class="article-empty article-empty--language" data-article-empty hidden>\n          <span class="article-empty__mark" aria-hidden="true">EN</span>\n          <p class="article-empty__eyebrow">ENGLISH LIBRARY</p>\n          <h3>English articles are coming soon.</h3>\n          <p>We are preparing English-language insights. In the meantime, you can explore our Indonesian articles.</p>\n          <button class="btn btn--outline" type="button" data-article-back-to-id>View Indonesian Articles</button>\n        </div>\n        <div class="article-list" data-article-list>
+          <article class="article-card" data-article-language="id">
             <a class="article-card__visual" href="/artikel/kemampuan-coaching-feedback-manajer/" aria-label="Baca artikel tentang kemampuan coaching dan feedback manajer"><span>56%</span></a>
-            <div class="article-card__body">
+            <div class="article-card__body">\n              <span class="article-card__language"><span>ID</span> Bahasa Indonesia</span>
               <p class="article-card__category">Leadership · Coaching · People Development</p>
               <h3><a href="/artikel/kemampuan-coaching-feedback-manajer/">56% Menilai Kemampuan Coaching dan Feedback Manajer Masih Lemah. Apa Dampaknya bagi Perusahaan?</a></h3>
               <p class="article-card__summary">Temuan LifeLabs Learning 2026 tentang penilaian kemampuan coaching dan feedback manajer, dampaknya bagi tim, serta kebiasaan yang dapat mulai dilatih.</p>
@@ -78,7 +78,7 @@
               <a class="btn btn--outline" href="/artikel/kemampuan-coaching-feedback-manajer/">Baca Artikel</a>
             </div>
           </article>
-          <article class="article-card">
+          <article class="article-card" data-article-language="id">
             <a class="article-card__visual" href="/artikel/kesalahan-manajemen-perusahaan-2026/" aria-label="Baca artikel 5 Kesalahan Manajemen Perusahaan di 2026"><span>2026</span></a>
             <div class="article-card__body">
               <p class="article-card__category">Management · Business · People Development</p>
@@ -88,7 +88,7 @@
               <a class="btn btn--outline" href="/artikel/kesalahan-manajemen-perusahaan-2026/">Baca Artikel</a>
             </div>
           </article>
-          <article class="article-card">
+          <article class="article-card" data-article-language="id">
             <a class="article-card__visual" href="/artikel/kpi-bengkel-kepala-bengkel/" aria-label="Baca artikel 7 KPI Bengkel"><span>KPI</span></a>
             <div class="article-card__body">
               <p class="article-card__category">Automotive · Workshop Management</p>
@@ -98,7 +98,7 @@
               <a class="btn btn--outline" href="/artikel/kpi-bengkel-kepala-bengkel/">Baca Artikel</a>
             </div>
           </article>
-          <article class="article-card">
+          <article class="article-card" data-article-language="id">
             <a class="article-card__visual" href="/artikel/analisis-kebutuhan-pelatihan/" aria-label="Baca artikel Analisis Kebutuhan Pelatihan"><span>TNA</span></a>
             <div class="article-card__body">
               <p class="article-card__category">Human Resources · People Development</p>
@@ -113,6 +113,6 @@
     </section>
   </main>
   <footer class="site-footer" id="site-footer"></footer>
-  <script src="/assets/js/main.js?v=3"></script>
+  <script src="/assets/js/main.js?v=4"></script>
 </body>
 </html>
