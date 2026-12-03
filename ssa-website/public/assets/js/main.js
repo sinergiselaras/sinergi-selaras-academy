@@ -106,7 +106,7 @@
           return '<figure class="doc-grid__item">' +
             '<button type="button" class="doc-grid__btn" data-lightbox="' + idx + '" aria-label="Perbesar foto: ' + esc(it.caption || '') + '">' +
             '<img src="' + esc(it.src) + '" alt="' + esc(it.alt || it.caption || '') + '" width="' + (it.width || 800) + '" height="' + (it.height || 600) + '" loading="lazy" decoding="async">' +
-            '</button><figcaption>' + esc(it.caption || '') + '</figcaption></figure>';
+            '</button><figcaption>' + esc(it.caption || '') + (it.location ? '<span class="doc-grid__location">' + esc(it.location) + '</span>' : '') + '</figcaption></figure>';
         }).join('');
         if (wrap) wrap.hidden = false;
         bindLightbox(box, items);
