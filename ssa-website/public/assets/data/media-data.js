@@ -134,7 +134,7 @@ window.SSA_MEDIA = {
     },
     {
       id: 'annual-bengkel-plan-bangkok', approved: true,  
-      category: 'otomotif', sections: ["programs"],
+      category: 'otomotif', sections: ["programs", "international"],
       caption: "Annual Bengkel Plan 2026 Bangkok", location: "Bangkok, Thailand", 
       src: '/assets/img/gallery/docs-annual-bengkel-plan-bangkok-800.webp', large: '/assets/img/gallery/docs-annual-bengkel-plan-bangkok-1280.webp', width: 800, height: 600,
       alt: "Peserta Annual Bengkel Plan 2026 Bangkok berfoto bersama di Bangkok."
@@ -155,14 +155,14 @@ window.SSA_MEDIA = {
     },
     {
       id: 'key-accounting', approved: true,  
-      category: 'hard-skills', sections: ["programs"],
+      category: 'hard-skills', sections: ["programs", "international"],
       caption: "Training Key Accounting Management", location: "Timor-Leste", 
       src: '/assets/img/hero/hero-key-accounting-800.webp', large: '/assets/img/hero/hero-key-accounting-1280.webp', width: 800, height: 600,
       alt: "Suasana kelas Training Key Accounting Management di sebuah aula dengan peserta duduk melingkar."
     },
     {
       id: 'finance-public-relation', approved: true,  
-      category: 'hard-skills', sections: ["programs"],
+      category: 'hard-skills', sections: ["programs", "international"],
       caption: "Training Finance Public Relation", location: "Malaysia", 
       src: '/assets/img/gallery/docs-finance-public-relation-800.webp', large: '/assets/img/gallery/docs-finance-public-relation-960.webp', width: 800, height: 1067,
       alt: "Peserta Training Finance Public Relation belajar di sebuah ruang kerja."
