@@ -114,3 +114,14 @@
 
 .classes__group+.classes__group{margin-top:clamp(2rem,1.5rem + 2vw,3rem)}
 .classes__group-title{margin:0 0 1rem;font-size:1.3rem}
+
+
+/* ---------- Language switcher ID / EN ---------- */
+.language-switch{display:inline-flex;align-items:center;gap:2px;flex:none;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--light);box-shadow:0 1px 2px rgba(3,16,95,.05)}
+.language-switch__option{position:relative;display:grid;place-items:center;min-width:34px;height:30px;padding:0 .45rem;border:0;border-radius:999px;background:transparent;color:var(--navy);font:700 .72rem/1 var(--font-body);letter-spacing:.04em;cursor:pointer;transition:background-color .24s ease,color .24s ease,transform .24s ease,box-shadow .24s ease}
+.language-switch__option:hover{background:rgba(255,255,255,.9);transform:translateY(-1px)}
+.language-switch__option.is-active{background:var(--navy);color:#fff;box-shadow:0 2px 7px rgba(3,16,95,.18)}
+.language-switch__option.is-active:hover{background:var(--blue)}
+.language-switch__option:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (max-width:639px){.site-header__actions{gap:.45rem}.language-switch{padding:2px}.language-switch__option{min-width:30px;height:28px}}
+@media (prefers-reduced-motion:reduce){.language-switch__option{transition:none}}
