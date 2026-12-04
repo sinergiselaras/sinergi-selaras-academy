@@ -142,7 +142,8 @@
       ? '<img src="' + esc(c.poster) + '" alt="' + esc(c.posterAlt || ('Poster kelas ' + c.title)) + '" width="800" height="1000" loading="lazy" decoding="async">'
       : '<div class="poster-fallback" role="img" aria-label="Poster belum tersedia"><img src="/assets/img/brand/logo-ssa.png" width="134" height="44" alt="" loading="lazy"></div>';
     var meta = '';
-    meta += '<li>' + icon('calendar') + '<span>' + esc(c.dateText || 'Tanggal akan diumumkan') + (c.timeText ? ', ' + esc(c.timeText) : '') + '</span></li>';
+    var dateFallback = c.status === 'ditutup' ? 'Jadwal tidak dicantumkan' : 'Tanggal akan diumumkan';
+    meta += '<li>' + icon('calendar') + '<span>' + esc(c.dateText || dateFallback) + (c.timeText ? ', ' + esc(c.timeText) : '') + '</span></li>';
     var loc = c.location + (c.mode ? (c.location ? ' (' : '') + c.mode + (c.location ? ')' : '') : '');
     if (loc) meta += '<li>' + icon('pin') + '<span>' + esc(loc) + '</span></li>';
     meta += '<li>' + icon('tag') + '<span>' + esc(c.price ? c.price + (c.priceNote ? ' ' + c.priceNote : '') : 'Hubungi kami untuk informasi harga') + '</span></li>';
