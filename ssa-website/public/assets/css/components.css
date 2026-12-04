@@ -125,3 +125,17 @@
 .language-switch__option:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 @media (max-width:639px){.site-header__actions{gap:.45rem}.language-switch{padding:2px}.language-switch__option{min-width:30px;height:28px}}
 @media (prefers-reduced-motion:reduce){.language-switch__option{transition:none}}
+
+/* Sliding active indicator */
+.language-switch{position:relative;isolation:isolate}
+.language-switch::before{content:"";position:absolute;z-index:0;left:3px;top:3px;width:34px;height:30px;border-radius:999px;background:var(--navy);box-shadow:0 2px 7px rgba(3,16,95,.18);transition:transform .26s cubic-bezier(.2,.75,.25,1),background-color .24s ease}
+html[data-language="en"] .language-switch::before{transform:translateX(36px)}
+.language-switch__option{z-index:1;background:transparent}
+.language-switch__option:hover{background:rgba(255,255,255,.82)}
+.language-switch__option.is-active,.language-switch__option.is-active:hover{background:transparent;color:#fff;box-shadow:none;transform:none}
+.language-switch__option:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (max-width:639px){
+  .language-switch::before{left:2px;top:2px;width:30px;height:28px}
+  html[data-language="en"] .language-switch::before{transform:translateX(32px)}
+}
+@media (prefers-reduced-motion:reduce){.language-switch::before{transition:none}}
