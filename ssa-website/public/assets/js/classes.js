@@ -185,12 +185,62 @@
   };
 
   var boxes = document.querySelectorAll('[data-classes]');
-  for (var i = 0; i < boxes.length; i++) {
-    var box = boxes[i];
-    var limit = parseInt(box.getAttribute('data-limit'), 10);
-    var hideClosed = box.getAttribute('data-hide-closed') === 'true';
-    var list = all.filter(function (c) { return !(hideClosed && c.status === 'ditutup'); });
-    if (limit > 0) list = list.slice(0, limit);
-    renderInto(box, list);
+  function renderAll(list) {
+    for (var i = 0; i < boxes.length; i++) {
+      var box = boxes[i];
+      var limit = parseInt(box.getAttribute('data-limit'), 10);
+      var hideClosed = box.getAttribute('data-hide-closed') === 'true';
+      var visible = list.filter(function (c) { return !(hideClosed && c.status === 'ditutup'); });
+      if (limit > 0) visible = visible.slice(0, limit);
+      renderInto(box, visible);
+    }
   }
+
+  renderAll(all);
+
+  // Tambahkan kelas yang dipublikasikan dari SSA Trainer Portal.
+  // Kelas lokal tetap ditampilkan bila API sedang tidak tersedia.
+  fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/classes', { method: 'GET' })
+    .then(function (response) {
+      if (!response.ok) throw new Error('Portal API returned ' + response.status);
+      return response.json();
+    })
+    .then(function (items) {
+      if (!Array.isArray(items) || !items.length) return;
+      var remote = items.map(function (item, index) {
+        var poster = item.poster_url
+          ? (item.poster_url.charAt(0) === '/' ? 'https://ssa-backend-production-acabdd0d.up.railway.app' + item.poster_url : item.poster_url)
+          : '';
+        return normalize({
+          slug: item.slug || ('kelas-ssa-' + item.id),
+          title: item.title,
+          status: item.registration_status || 'segera-hadir',
+          summary: item.description || '',
+          description: item.description || '',
+          category: 'kelas-publik',
+          poster: poster,
+          posterAlt: 'Poster ' + item.title,
+          startDate: item.start_date || '',
+          venue: item.venue || '',
+          city: '',
+          price: item.price || '',
+          registrationUrl: item.registration_url || '',
+          visible: true,
+          featured: false,
+          hasLandingPage: false
+        }, all.length + index);
+      }).filter(Boolean);
+      var slugs = {};
+      remote.forEach(function (item) { slugs[item.slug] = true; });
+      var combined = all.filter(function (item) { return !slugs[item.slug]; }).concat(remote);
+      SSA.classes.all = combined;
+      SSA.classes.find = function (slug) {
+        for (var i = 0; i < combined.length; i++) if (combined[i].slug === slug) return combined[i];
+        return null;
+      };
+      renderAll(combined);
+    })
+    .catch(function (error) {
+      if (window.console && console.info) console.info('[SSA kelas] Portal belum mengirim kelas publik; daftar lokal tetap digunakan.', error.message);
+    });
 })();
