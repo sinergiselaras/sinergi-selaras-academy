@@ -221,6 +221,7 @@
           poster: poster,
           posterAlt: 'Poster ' + item.title,
           startDate: item.start_date || '',
+          endDate: item.end_date || '',
           venue: item.venue || '',
           city: '',
           price: item.price || '',
