@@ -96,3 +96,43 @@
  .article-language__status{font-size:.7rem}
 }
 @media(prefers-reduced-motion:reduce){.article-language__tab{transition:none}}
+
+
+/* Article metadata: improve date and reading-time readability */
+.article-detail__meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.55rem .7rem;
+  margin:0 0 1.6rem;
+  color:#263B63;
+  font-size:.9rem;
+  line-height:1.45;
+}
+.article-detail__meta time,
+.article-detail__meta > span:not(.article-detail__tag){
+  display:inline-flex;
+  align-items:center;
+  min-height:32px;
+  padding:.35rem .7rem;
+  border:1px solid #D7E2F0;
+  border-radius:8px;
+  background:rgba(255,255,255,.88);
+  color:#344767;
+  font-size:.875rem;
+  font-weight:650;
+  letter-spacing:.005em;
+}
+.article-detail__meta .article-detail__tag{
+  padding:.38rem .75rem;
+  border-radius:8px;
+  background:#E7F3FC;
+  color:#174A9B;
+  font-size:.82rem;
+  font-weight:700;
+}
+@media(max-width:640px){
+  .article-detail__meta{gap:.45rem .5rem;font-size:.875rem}
+  .article-detail__meta time,
+  .article-detail__meta > span:not(.article-detail__tag){min-height:34px;padding:.4rem .65rem;font-size:.84rem}
+}
