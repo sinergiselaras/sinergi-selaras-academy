@@ -122,16 +122,15 @@
 
   function actions(c, noDetail) {
     var h = '';
-    if (c.status === 'dibuka' && c.registrationUrl) {
-      h += waButton(c, 'Daftar via WhatsApp', 'btn--outline');
-      h += '<a class="btn btn--primary" href="' + esc(c.registrationUrl) + '" target="_blank" rel="noopener noreferrer" data-register>Daftar via Form</a>';
+    if (c.status === 'dibuka') {
+      h += waButton(c, 'Tanya via WhatsApp', 'btn--outline');
     } else if (c.status === 'ditutup') {
       h += '<span class="btn btn--disabled" aria-disabled="true">Pendaftaran Ditutup</span>';
       h += waButton(c, 'Tanya Jadwal Berikutnya', 'btn--outline');
     } else {
-      h += waButton(c, 'Tanya via WhatsApp', 'btn--primary');
+      h += waButton(c, 'Tanya via WhatsApp', 'btn--outline');
     }
-    if (c.hasLandingPage && !noDetail) h += '<a class="btn btn--text" href="/programs/' + esc(c.slug) + '/">Lihat detail</a>';
+    if (c.hasLandingPage && !noDetail) h += '<a class="btn btn--primary" href="/programs/?slug=' + encodeURIComponent(c.slug) + '">Lihat Kelas</a>';
     return h;
   }
 
@@ -178,13 +177,14 @@
   }
 
   var all = loadAll();
+  var boxes = document.querySelectorAll('[data-classes]');
+  var requestedType = (boxes[0] && boxes[0].getAttribute('data-program-type')) || 'Public Class';
+  var initial = requestedType === 'Webinar' ? [] : all;
   SSA.classes = {
-    all: all,
-    find: function (slug) { for (var i = 0; i < all.length; i++) if (all[i].slug === slug) return all[i]; return null; },
+    all: initial,
+    find: function (slug) { for (var i = 0; i < initial.length; i++) if (initial[i].slug === slug) return initial[i]; return null; },
     card: card, actions: actions, STATUS: STATUS, formatRange: formatRange
   };
-
-  var boxes = document.querySelectorAll('[data-classes]');
   function renderAll(list) {
     for (var i = 0; i < boxes.length; i++) {
       var box = boxes[i];
@@ -196,11 +196,11 @@
     }
   }
 
-  renderAll(all);
+  renderAll(initial);
 
-  // Tambahkan kelas yang dipublikasikan dari SSA Trainer Portal.
-  // Kelas lokal tetap ditampilkan bila API sedang tidak tersedia.
-  fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/classes', { method: 'GET' })
+  // Ambil program yang sudah dipublikasikan dari Portal SSA.
+  // Data lokal Public Class tetap menjadi fallback jika API tidak tersedia.
+  fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/programs?program_type=' + encodeURIComponent(requestedType), { method: 'GET' })
     .then(function (response) {
       if (!response.ok) throw new Error('Portal API returned ' + response.status);
       return response.json();
@@ -228,12 +228,15 @@
           registrationUrl: item.registration_url || '',
           visible: true,
           featured: false,
-          hasLandingPage: false
-        }, all.length + index);
+          hasLandingPage: true,
+          programType: item.program_type || requestedType,
+          landingPage: item.landing_page || {},
+          trainerPhoto: item.trainer_photo_url || ''
+        }, initial.length + index);
       }).filter(Boolean);
       var slugs = {};
       remote.forEach(function (item) { slugs[item.slug] = true; });
-      var combined = all.filter(function (item) { return !slugs[item.slug]; }).concat(remote);
+      var combined = (requestedType === 'Webinar' ? [] : all.filter(function (item) { return !slugs[item.slug]; })).concat(remote);
       SSA.classes.all = combined;
       SSA.classes.find = function (slug) {
         for (var i = 0; i < combined.length; i++) if (combined[i].slug === slug) return combined[i];
