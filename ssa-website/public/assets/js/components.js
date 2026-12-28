@@ -100,7 +100,7 @@
       'Lewati ke konten utama':'Skip to main content',
       'Buka menu':'Open menu','Tutup menu':'Close menu',
       'Beranda':'Home','Tentang Kami':'About Us','Program Pelatihan':'Training Programs',
-      'Kelas Publik':'Public Classes','Webinar':'Webinars','Artikel':'Insights','Trainer':'Trainers',
+      'Kelas Publik':'Public Classes','Webinar':'Webinars','Lihat Kelas':'View Class','Artikel':'Insights','Trainer':'Trainers',
       'Testimoni':'Testimonials','Kontak':'Contact','Hubungi via WhatsApp':'Contact via WhatsApp',
       'Navigasi':'Navigation','Ikuti kami':'Follow Us',
       'Penyedia pelatihan dan pengembangan SDM untuk perusahaan dan profesional.':'A training and human resource development provider for companies and professionals.',
