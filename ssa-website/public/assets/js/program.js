@@ -118,7 +118,7 @@
     var meta = document.querySelector('[data-program-meta]');
     var listLink = document.querySelector('[data-program-list-link]');
     if (titleNode) titleNode.textContent = title;
-    if (summaryNode) summaryNode.textContent = summary;
+    if (summaryNode) { summaryNode.textContent = summary; summaryNode.hidden = !summary; }
     if (typeNode) typeNode.textContent = type === 'Webinar' ? 'WEBINAR SSA' : 'PUBLIC CLASS SSA';
     if (crumb) crumb.textContent = title;
     if (listLink) { listLink.href = listUrl; listLink.textContent = isWebinar ? 'Webinar' : 'Kelas Publik'; }
@@ -129,6 +129,7 @@
       if (venue) items.push('<span class="landing-meta-item">⌖ ' + esc(venue) + '</span>');
       if (data.price) items.push('<span class="landing-meta-item">Rp ' + esc(data.price).replace(/^Rp\s*/i, '') + '</span>');
       meta.innerHTML = items.join('');
+      meta.hidden = !items.length;
     }
 
     var html = '';
