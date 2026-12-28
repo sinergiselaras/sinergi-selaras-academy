@@ -131,7 +131,10 @@
     } else {
       h += waButton(c, 'Tanya via WhatsApp', 'btn--outline');
     }
-    if (c.hasLandingPage && !noDetail) h += '<a class="btn btn--primary" href="/programs/?slug=' + encodeURIComponent(c.slug) + '">Lihat Kelas</a>';
+    if (c.hasLandingPage && !noDetail) {
+      var detailUrl = c.programType ? '/programs/?slug=' + encodeURIComponent(c.slug) : '/programs/' + esc(c.slug) + '/';
+      h += '<a class="btn btn--primary" href="' + detailUrl + '">Lihat Kelas</a>';
+    }
     return h;
   }
 
