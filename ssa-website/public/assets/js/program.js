@@ -56,7 +56,7 @@
   function priceText(value) {
     var raw = text(value);
     if (!raw) return '';
-    return /^rp\\s*/i.test(raw) ? raw : 'Rp ' + raw;
+    return /^rp\s*/i.test(raw) ? raw : 'Rp ' + raw;
   }
   function jakartaToday() {
     var parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
@@ -65,8 +65,8 @@
     return map.year + '-' + map.month + '-' + map.day;
   }
   function validPromoDates(start, end) {
-    return /^\\d{4}-\\d{2}-\\d{2}$/.test(String(start || '')) &&
-      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(end || '')) &&
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(start || '')) &&
+      /^\d{4}-\d{2}-\d{2}$/.test(String(end || '')) &&
       start <= end && jakartaToday() >= start && jakartaToday() <= end;
   }
   function priceBlock(data, lp) {
