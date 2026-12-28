@@ -207,5 +207,11 @@
   fetch(API + '/public/programs/' + encodeURIComponent(slug), {method:'GET'})
     .then(function (response) { if (!response.ok) throw new Error('Program belum tersedia.'); return response.json(); })
     .then(render)
-    .catch(function () { renderLocalFallback(slug); });
+    .catch(function () {
+      if (params.has('slug') || document.body.getAttribute('data-program') === 'dynamic') {
+        root.innerHTML = '<div class="callout"><p><strong>Halaman program tidak tersedia.</strong></p><p>Program ini mungkin belum dipublikasikan atau sudah ditarik dari website.</p><p><a class="btn btn--primary" href="/public-classes/">Kembali ke Kelas Publik</a> <a class="btn btn--outline" href="/webinars/">Lihat Webinar</a></p></div>';
+      } else {
+        renderLocalFallback(slug);
+      }
+    });
 })();
