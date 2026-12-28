@@ -1,0 +1,29 @@
+name: Validate SSA Website
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - feature/webinar-landing-page-integration
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check ssa-website/public/assets/js/classes.js
+          node --check ssa-website/public/assets/js/program.js
+          node --check ssa-website/public/assets/js/components.js
+          node --check ssa-website/public/assets/data/site-data.js
+      - name: Check required landing page files
+        run: |
+          test -f ssa-website/public/public-classes/index.html
+          test -f ssa-website/public/webinars/index.html
+          test -f ssa-website/public/programs/index.html
+          test -f ssa-website/public/assets/css/landing-page.css
