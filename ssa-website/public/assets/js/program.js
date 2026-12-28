@@ -49,6 +49,52 @@
     if (status === 'ditutup') return 'Pendaftaran Ditutup';
     return 'Segera Hadir';
   }
+  function numericPrice(value) {
+    var digits = String(value == null ? '' : value).replace(/[^0-9]/g, '');
+    return digits ? Number(digits) : 0;
+  }
+  function priceText(value) {
+    var raw = text(value);
+    if (!raw) return '';
+    return /^rp\\s*/i.test(raw) ? raw : 'Rp ' + raw;
+  }
+  function jakartaToday() {
+    var parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    var map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+    return map.year + '-' + map.month + '-' + map.day;
+  }
+  function validPromoDates(start, end) {
+    return /^\\d{4}-\\d{2}-\\d{2}$/.test(String(start || '')) &&
+      /^\\d{4}-\\d{2}-\\d{2}$/.test(String(end || '')) &&
+      start <= end && jakartaToday() >= start && jakartaToday() <= end;
+  }
+  function priceBlock(data, lp) {
+    var html = '', normal = lp.normal_price || data.price || '', promo = lp.promo_price || '';
+    var active = !!(promo && lp.promo_name && validPromoDates(lp.promo_start_date, lp.promo_end_date) &&
+      numericPrice(promo) > 0 && numericPrice(normal) > numericPrice(promo));
+    if (normal || promo) {
+      html += '<div class="landing-price-main">';
+      if (active) {
+        html += '<span class="landing-price-promo-name">' + esc(lp.promo_name) + '</span><del>' + esc(priceText(normal)) + '</del><strong>' + esc(priceText(promo)) + '</strong>';
+        if (lp.promo_quota) html += '<small>Kuota promo: ' + esc(lp.promo_quota) + '</small>';
+      } else if (normal) {
+        html += '<strong>' + esc(priceText(normal)) + '</strong>';
+      }
+      html += '</div>';
+    }
+    list(lp.price_packages).forEach(function (line) {
+      var p = String(line).split('|').map(function (v) { return v.trim(); });
+      var name = p[0] || '', base = p[1] || '', promoName = p[2] || '', promoValue = p[3] || '', start = p[4] || '', end = p[5] || '', quota = p[6] || '';
+      if (!name && !base) return;
+      var promoActive = !!(promoName && promoValue && validPromoDates(start, end) && numericPrice(base) > numericPrice(promoValue) && numericPrice(promoValue) > 0);
+      html += '<div class="landing-price-package"><b>' + esc(name || 'Paket') + '</b>';
+      if (promoActive) html += '<span class="landing-price-promo-name">' + esc(promoName) + '</span><del>' + esc(priceText(base)) + '</del><strong>' + esc(priceText(promoValue)) + '</strong>' + (quota ? '<small>Kuota: ' + esc(quota) + '</small>' : '');
+      else if (base) html += '<strong>' + esc(priceText(base)) + '</strong>';
+      html += '</div>';
+    });
+    return html;
+  }
   function render(data) {
     var lp = data.landing_page || {};
     var title = text(data.title) || 'Program SSA';
@@ -90,12 +136,19 @@
     }
 
     var sections = '';
-    if (lp.show_highlights) sections += accordion('Program Highlights', bullets(lp.highlights));
-    if (lp.show_learning_outcomes) sections += accordion('Learning Outcomes', bullets(lp.learning_outcomes || data.objectives));
-    if (lp.show_syllabus) sections += accordion('Silabus & Materi', paragraphs(lp.syllabus));
-    if (lp.show_requirements) sections += accordion('Persyaratan Peserta', bullets(lp.requirements));
-    if (lp.show_methods) sections += accordion('Metode Pelatihan', bullets(lp.methods));
-    if (lp.show_faq) sections += accordion('Frequently Asked Questions', paragraphs(lp.faq));
+    if (lp.show_details !== false) {
+      if (lp.show_highlights) sections += accordion('Program Highlights', bullets(lp.highlights));
+      if (lp.show_learning_outcomes) sections += accordion('Learning Outcomes', bullets(lp.learning_outcomes || data.objectives));
+      if (lp.show_syllabus) sections += accordion('Silabus & Materi', paragraphs(lp.syllabus));
+      if (lp.show_requirements) sections += accordion('Persyaratan Peserta', bullets(lp.requirements));
+      if (lp.show_methods) sections += accordion('Metode Pelatihan', bullets(lp.methods));
+      if (lp.show_faq) sections += accordion('Frequently Asked Questions', paragraphs(lp.faq));
+      list(lp.custom_sections).forEach(function (line) {
+        var parts = String(line).split('|');
+        var heading = text(parts.shift()), body = text(parts.join('|'));
+        if (heading && body) sections += accordion(heading, paragraphs(body));
+      });
+    }
     if (sections) html += '<section class="landing-accordion-list" aria-label="Detail program">' + sections + '</section>';
 
     if (lp.show_trainer && (text(lp.trainer_name) || text(lp.trainer_bio))) {
@@ -106,7 +159,7 @@
     }
 
     var isOpen = status === 'dibuka';
-    var priceHtml = data.price ? '<p class="landing-registration__price">' + esc(data.price) + '</p>' : '';
+    var priceHtml = priceBlock(data, lp);
     var statusHtml = '<span class="landing-registration__status' + (status === 'ditutup' ? ' is-closed' : '') + '">' + esc(statusLabel(status)) + '</span>';
     var registerHtml = '';
     if (isOpen && registrationUrl) {
