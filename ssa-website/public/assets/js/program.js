@@ -64,9 +64,13 @@
     parts.forEach(function (p) { map[p.type] = p.value; });
     return map.year + '-' + map.month + '-' + map.day;
   }
+  function validIsoDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) return false;
+    var d = new Date(value + 'T00:00:00');
+    return !Number.isNaN(d.getTime()) && d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') === value;
+  }
   function validPromoDates(start, end) {
-    return /^\d{4}-\d{2}-\d{2}$/.test(String(start || '')) &&
-      /^\d{4}-\d{2}-\d{2}$/.test(String(end || '')) &&
+    return validIsoDate(start) && validIsoDate(end) &&
       start <= end && jakartaToday() >= start && jakartaToday() <= end;
   }
   function priceBlock(data, lp) {
