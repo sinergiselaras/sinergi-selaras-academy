@@ -51,6 +51,7 @@ window.SSA_SITE = {
     { label: 'Tentang Kami',       href: '/about/' },
     { label: 'Program Pelatihan',  href: '/training-programs/' },
     { label: 'Kelas Publik',       href: '/public-classes/' },
+    { label: 'Webinar',             href: '/webinars/' },
     { label: 'In-House Training',  href: '/in-house-training/' },
     { label: 'Artikel',            href: '/artikel/' },
     { label: 'Trainer',            href: '/trainers/' },
