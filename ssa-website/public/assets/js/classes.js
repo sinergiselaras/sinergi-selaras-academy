@@ -124,6 +124,7 @@
     var h = '';
     if (c.status === 'dibuka') {
       h += waButton(c, 'Tanya via WhatsApp', 'btn--outline');
+      if (!c.hasLandingPage && c.registrationUrl) h += '<a class="btn btn--primary" href="' + esc(c.registrationUrl) + '" target="_blank" rel="noopener noreferrer" data-register>Daftar via Form</a>';
     } else if (c.status === 'ditutup') {
       h += '<span class="btn btn--disabled" aria-disabled="true">Pendaftaran Ditutup</span>';
       h += waButton(c, 'Tanya Jadwal Berikutnya', 'btn--outline');
