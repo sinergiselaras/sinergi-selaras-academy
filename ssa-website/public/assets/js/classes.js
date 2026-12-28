@@ -203,7 +203,7 @@
   // Data lokal Public Class tetap menjadi fallback jika API tidak tersedia.
   Promise.all([
     fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/programs?program_type=' + encodeURIComponent(requestedType), { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal API returned ' + response.status); return response.json(); }),
-    fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/programs/catalog-state', { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal catalog state unavailable'); return response.json(); }).catch(function () { return []; })
+    fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/programs/catalog-state?slugs=' + encodeURIComponent(all.map(function (item) { return item.slug; }).join(',')), { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal catalog state unavailable'); return response.json(); }).catch(function () { return []; })
   ])
     .then(function (results) {
       var items = Array.isArray(results[0]) ? results[0] : [];
