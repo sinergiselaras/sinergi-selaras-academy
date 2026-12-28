@@ -201,13 +201,13 @@
 
   // Ambil program yang sudah dipublikasikan dari Portal SSA.
   // Data lokal Public Class tetap menjadi fallback jika API tidak tersedia.
-  fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/programs?program_type=' + encodeURIComponent(requestedType), { method: 'GET' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('Portal API returned ' + response.status);
-      return response.json();
-    })
-    .then(function (items) {
-      if (!Array.isArray(items) || !items.length) return;
+  Promise.all([
+    fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/programs?program_type=' + encodeURIComponent(requestedType), { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal API returned ' + response.status); return response.json(); }),
+    fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/programs/catalog-state', { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal catalog state unavailable'); return response.json(); }).catch(function () { return []; })
+  ])
+    .then(function (results) {
+      var items = Array.isArray(results[0]) ? results[0] : [];
+      var managed = Array.isArray(results[1]) ? results[1] : [];
       var remote = items.map(function (item, index) {
         var poster = item.poster_url
           ? (item.poster_url.charAt(0) === '/' ? 'https://ssa-backend-production-acabdd0d.up.railway.app' + item.poster_url : item.poster_url)
@@ -235,9 +235,10 @@
           trainerPhoto: item.trainer_photo_url || ''
         }, initial.length + index);
       }).filter(Boolean);
-      var slugs = {};
+      var slugs = {}, managedSlugs = {};
       remote.forEach(function (item) { slugs[item.slug] = true; });
-      var combined = (requestedType === 'Webinar' ? [] : all.filter(function (item) { return !slugs[item.slug]; })).concat(remote);
+      managed.forEach(function (item) { if (item && item.slug) managedSlugs[item.slug] = true; });
+      var combined = (requestedType === 'Webinar' ? [] : all.filter(function (item) { return !managedSlugs[item.slug] && !slugs[item.slug]; })).concat(remote);
       SSA.classes.all = combined;
       SSA.classes.find = function (slug) {
         for (var i = 0; i < combined.length; i++) if (combined[i].slug === slug) return combined[i];
