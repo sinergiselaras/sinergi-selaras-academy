@@ -86,6 +86,8 @@
         registrationUrl: url, featured: item.featured === true,
         hasLandingPage: item.hasLandingPage === true,
         landingPage: item.landingPage || item.landing_page || {},
+        programType: text(item.programType || item.program_type),
+        trainerPhoto: text(item.trainerPhoto || item.trainer_photo_url),
         whatsappMessage: text(item.whatsappMessage), order: index
       };
     } catch (e) {
