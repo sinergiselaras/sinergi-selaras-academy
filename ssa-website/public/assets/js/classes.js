@@ -229,15 +229,15 @@
   // Ambil program yang sudah dipublikasikan dari Portal SSA.
   // Data lokal Public Class tetap menjadi fallback jika API tidak tersedia.
   Promise.all([
-    fetch(''+API+'/public/programs?program_type=' + encodeURIComponent(requestedType), { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal API returned ' + response.status); return response.json(); }),
-    fetch(''+API+'/public/programs/catalog-state?slugs=' + encodeURIComponent(all.map(function (item) { return item.slug; }).join(',')), { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal catalog state unavailable'); return response.json(); }).catch(function () { return []; })
+    fetch(API+'/public/programs?program_type=' + encodeURIComponent(requestedType), { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal API returned ' + response.status); return response.json(); }),
+    fetch(API+'/public/programs/catalog-state?slugs=' + encodeURIComponent(all.map(function (item) { return item.slug; }).join(',')), { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal catalog state unavailable'); return response.json(); }).catch(function () { return []; })
   ])
     .then(function (results) {
       var items = Array.isArray(results[0]) ? results[0] : [];
       var managed = Array.isArray(results[1]) ? results[1] : [];
       var remote = items.map(function (item, index) {
         var poster = item.poster_url
-          ? (item.poster_url.charAt(0) === '/' ? ''+API+'' + item.poster_url : item.poster_url)
+          ? (item.poster_url.charAt(0) === '/' ? API + item.poster_url : item.poster_url)
           : '';
         return normalize({
           slug: item.slug || ('kelas-ssa-' + item.id),
