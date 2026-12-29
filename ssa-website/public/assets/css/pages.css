@@ -270,3 +270,11 @@ html:has(.jump){scroll-padding-top:calc(var(--header-h) + 78px)}
   .international-banner__gallery .doc-grid__btn img{aspect-ratio:16/10}
 }
 @media(prefers-reduced-motion:reduce){.international-banner__gallery .doc-grid__item{transition:none}}
+
+/* Price hierarchy on existing Public Class and Webinar cards */
+.class-card__price>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .55rem}
+.class-card__price strong{color:#153f70;font-size:1rem;font-weight:800}
+.class-card__price del{color:#7b8797;font-size:.82rem}
+.class-card__price .class-card__promo-name{flex-basis:100%;width:max-content;color:#a64c28;background:#fff0e8;border-radius:5px;padding:.16rem .4rem;font-size:.68rem;font-weight:700}
+.class-card__price small{flex-basis:100%;color:#64748b;font-size:.72rem}
+.landing-price-description{flex-basis:100%;color:#64748b;font-size:.85rem;line-height:1.6}
