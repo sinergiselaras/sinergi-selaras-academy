@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   var host = window.location.hostname || '';
-  var API = window.SSA_API_BASE || ((host.indexOf('feature-webinar-landing-page') >= 0 || host.indexOf('staging') >= 0) ? 'https://ssa-backend-staging-staging.up.railway.app' : ''+API+'');
+  var API = window.SSA_API_BASE || ((host.indexOf('feature-webinar-landing-page') >= 0 || host.indexOf('staging') >= 0) ? 'https://ssa-backend-staging-staging.up.railway.app' : 'https://ssa-backend-production-acabdd0d.up.railway.app');
   var S = window.SSA_SITE || {};
   var SSA = (window.SSA = window.SSA || {});
   var esc = SSA.esc || function (s) { return String(s == null ? '' : s); };
