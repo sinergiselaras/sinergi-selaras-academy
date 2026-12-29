@@ -153,7 +153,7 @@
     return /^\d{4}-\d{2}-\d{2}$/.test(start || '') && /^\d{4}-\d{2}-\d{2}$/.test(end || '') && start <= end && today >= start && today <= end;
   }
   function cardPrice(c) {
-    var lp = c.landingPage || {}, normal = lp.normal_price || c.price || '', promo = lp.promo_price || '';
+    var lp = c.landingPage || {}, normal = lp.normal_price || '', promo = lp.promo_price || '';
     var active = promoIsActive(normal, promo, lp.promo_name, lp.promo_start_date, lp.promo_end_date, lp.promo_forever);
     function money(value) { var s = text(value); return /^rp\s*/i.test(s) ? s : (s ? 'Rp ' + s : ''); }
     if (active) return '<span class="class-card__promo-name">' + esc(lp.promo_name) + '</span><del>' + esc(money(normal)) + '</del><strong>' + esc(money(promo)) + '</strong>';
