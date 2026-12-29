@@ -11,6 +11,8 @@
    ===================================================================== */
 (function () {
   'use strict';
+  var host = window.location.hostname || '';
+  var API = window.SSA_API_BASE || ((host.indexOf('feature-webinar-landing-page') >= 0 || host.indexOf('staging') >= 0) ? 'https://ssa-backend-staging-staging.up.railway.app' : 'https://ssa-backend-production-acabdd0d.up.railway.app');
   var S = window.SSA_SITE || {};
   var SSA = (window.SSA = window.SSA || {});
   var esc = SSA.esc || function (s) { return String(s == null ? '' : s); };
@@ -83,6 +85,9 @@
         price: text(item.price), priceNote: text(item.priceNote),
         registrationUrl: url, featured: item.featured === true,
         hasLandingPage: item.hasLandingPage === true,
+        landingPage: item.landingPage || item.landing_page || {},
+        programType: text(item.programType || item.program_type),
+        trainerPhoto: text(item.trainerPhoto || item.trainer_photo_url),
         whatsappMessage: text(item.whatsappMessage), order: index
       };
     } catch (e) {
@@ -122,17 +127,41 @@
 
   function actions(c, noDetail) {
     var h = '';
-    if (c.status === 'dibuka' && c.registrationUrl) {
-      h += waButton(c, 'Daftar via WhatsApp', 'btn--outline');
-      h += '<a class="btn btn--primary" href="' + esc(c.registrationUrl) + '" target="_blank" rel="noopener noreferrer" data-register>Daftar via Form</a>';
+    if (c.status === 'dibuka') {
+      h += waButton(c, 'Tanya via WhatsApp', 'btn--outline');
+      if (!c.hasLandingPage && c.registrationUrl) h += '<a class="btn btn--primary" href="' + esc(c.registrationUrl) + '" target="_blank" rel="noopener noreferrer" data-register>Daftar via Form</a>';
     } else if (c.status === 'ditutup') {
       h += '<span class="btn btn--disabled" aria-disabled="true">Pendaftaran Ditutup</span>';
       h += waButton(c, 'Tanya Jadwal Berikutnya', 'btn--outline');
     } else {
-      h += waButton(c, 'Tanya via WhatsApp', 'btn--primary');
+      h += waButton(c, 'Tanya via WhatsApp', 'btn--outline');
     }
-    if (c.hasLandingPage && !noDetail) h += '<a class="btn btn--text" href="/programs/' + esc(c.slug) + '/">Lihat detail</a>';
+    if (c.hasLandingPage && !noDetail) {
+      var detailUrl = c.programType ? '/programs/?slug=' + encodeURIComponent(c.slug) : '/programs/' + esc(c.slug) + '/';
+      h += '<a class="btn btn--primary" href="' + detailUrl + '">Lihat Kelas</a>';
+    }
     return h;
+  }
+
+  function jakartaTodayKey() {
+    var parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()), map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+    return map.year + '-' + map.month + '-' + map.day;
+  }
+  function promoIsActive(normal, promo, name, start, end, forever) {
+    if (!name || !promo || !normal) return false;
+    var amount = function (v) { var n = String(v || '').replace(/[^0-9]/g, ''); return n ? Number(n) : 0; };
+    if (!(amount(promo) > 0 && amount(normal) > amount(promo))) return false;
+    if (forever === true) return true;
+    var today = jakartaTodayKey();
+    return /^\d{4}-\d{2}-\d{2}$/.test(start || '') && /^\d{4}-\d{2}-\d{2}$/.test(end || '') && start <= end && today >= start && today <= end;
+  }
+  function cardPrice(c) {
+    var lp = c.landingPage || {}, normal = lp.normal_price || c.price || '', promo = lp.promo_price || '';
+    var active = promoIsActive(normal, promo, lp.promo_name, lp.promo_start_date, lp.promo_end_date, lp.promo_forever);
+    function money(value) { var s = text(value); return /^rp\s*/i.test(s) ? s : (s ? 'Rp ' + s : ''); }
+    if (active) return '<span class="class-card__promo-name">' + esc(lp.promo_name) + '</span><del>' + esc(money(normal)) + '</del><strong>' + esc(money(promo)) + '</strong>';
+    return normal ? '<strong>' + esc(money(normal)) + '</strong>' : 'Hubungi kami untuk informasi harga';
   }
 
   function card(c, hl) {
@@ -146,7 +175,7 @@
     meta += '<li>' + icon('calendar') + '<span>' + esc(c.dateText || dateFallback) + (c.timeText ? ', ' + esc(c.timeText) : '') + '</span></li>';
     var loc = c.location + (c.mode ? (c.location ? ' (' : '') + c.mode + (c.location ? ')' : '') : '');
     if (loc) meta += '<li>' + icon('pin') + '<span>' + esc(loc) + '</span></li>';
-    meta += '<li>' + icon('tag') + '<span>' + esc(c.price ? c.price + (c.priceNote ? ' ' + c.priceNote : '') : 'Hubungi kami untuk informasi harga') + '</span></li>';
+    meta += '<li class="class-card__price">' + icon('tag') + '<span>' + cardPrice(c) + (c.priceNote ? '<small>' + esc(c.priceNote) + '</small>' : '') + '</span></li>';
     return '<article class="class-card class-card--' + c.status + '">' +
       '<div class="class-card__media">' + media + '</div>' +
       '<div class="class-card__body">' +
@@ -178,13 +207,20 @@
   }
 
   var all = loadAll();
+  function isWebinar(item) {
+    var type = text(item && (item.programType || item.program_type)).toLowerCase();
+    var slug = text(item && item.slug);
+    var title = text(item && item.title);
+    return type === 'webinar' || /^webinar(?:-|$)/i.test(slug) || /^webinar(?:\\b|\\s|:|-)/i.test(title);
+  }
+  var boxes = document.querySelectorAll('[data-classes]');
+  var requestedType = (boxes[0] && boxes[0].getAttribute('data-program-type')) || 'Public Class';
+  var initial = requestedType === 'Webinar' ? [] : all.filter(function (item) { return !isWebinar(item); });
   SSA.classes = {
-    all: all,
-    find: function (slug) { for (var i = 0; i < all.length; i++) if (all[i].slug === slug) return all[i]; return null; },
+    all: initial,
+    find: function (slug) { for (var i = 0; i < initial.length; i++) if (initial[i].slug === slug) return initial[i]; return null; },
     card: card, actions: actions, STATUS: STATUS, formatRange: formatRange
   };
-
-  var boxes = document.querySelectorAll('[data-classes]');
   function renderAll(list) {
     for (var i = 0; i < boxes.length; i++) {
       var box = boxes[i];
@@ -196,28 +232,28 @@
     }
   }
 
-  renderAll(all);
+  renderAll(initial);
 
-  // Tambahkan kelas yang dipublikasikan dari SSA Trainer Portal.
-  // Kelas lokal tetap ditampilkan bila API sedang tidak tersedia.
-  fetch('https://ssa-backend-production-acabdd0d.up.railway.app/public/classes', { method: 'GET' })
-    .then(function (response) {
-      if (!response.ok) throw new Error('Portal API returned ' + response.status);
-      return response.json();
-    })
-    .then(function (items) {
-      if (!Array.isArray(items) || !items.length) return;
+  // Ambil program yang sudah dipublikasikan dari Portal SSA.
+  // Data lokal Public Class tetap menjadi fallback jika API tidak tersedia.
+  Promise.all([
+    fetch(API+'/public/programs?program_type=' + encodeURIComponent(requestedType), { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal API returned ' + response.status); return response.json(); }),
+    fetch(API+'/public/programs/catalog-state?slugs=' + encodeURIComponent(all.map(function (item) { return item.slug; }).join(',')), { method: 'GET' }).then(function (response) { if (!response.ok) throw new Error('Portal catalog state unavailable'); return response.json(); }).catch(function () { return []; })
+  ])
+    .then(function (results) {
+      var items = Array.isArray(results[0]) ? results[0] : [];
+      var managed = Array.isArray(results[1]) ? results[1] : [];
       var remote = items.map(function (item, index) {
         var poster = item.poster_url
-          ? (item.poster_url.charAt(0) === '/' ? 'https://ssa-backend-production-acabdd0d.up.railway.app' + item.poster_url : item.poster_url)
+          ? (item.poster_url.charAt(0) === '/' ? API + item.poster_url : item.poster_url)
           : '';
         return normalize({
           slug: item.slug || ('kelas-ssa-' + item.id),
           title: item.title,
           status: item.registration_status || 'segera-hadir',
-          summary: item.description || '',
+          summary: (item.landing_page && item.landing_page.summary) || item.description || '',
           description: item.description || '',
-          category: 'kelas-publik',
+          category: item.program_type === 'Webinar' ? 'webinar' : 'kelas-publik',
           poster: poster,
           posterAlt: 'Poster ' + item.title,
           startDate: item.start_date || '',
@@ -228,12 +264,16 @@
           registrationUrl: item.registration_url || '',
           visible: true,
           featured: false,
-          hasLandingPage: false
-        }, all.length + index);
+          hasLandingPage: true,
+          programType: item.program_type || requestedType,
+          landingPage: item.landing_page || {},
+          trainerPhoto: item.trainer_photo_url || ''
+        }, initial.length + index);
       }).filter(Boolean);
-      var slugs = {};
+      var slugs = {}, managedSlugs = {};
       remote.forEach(function (item) { slugs[item.slug] = true; });
-      var combined = all.filter(function (item) { return !slugs[item.slug]; }).concat(remote);
+      managed.forEach(function (item) { if (item && item.slug) managedSlugs[item.slug] = true; });
+      var combined = (requestedType === 'Webinar' ? [] : initial.filter(function (item) { return !managedSlugs[item.slug] && !slugs[item.slug]; })).concat(remote);
       SSA.classes.all = combined;
       SSA.classes.find = function (slug) {
         for (var i = 0; i < combined.length; i++) if (combined[i].slug === slug) return combined[i];

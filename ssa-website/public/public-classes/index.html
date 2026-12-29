@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/assets/css/base.css?v=3">
   <link rel="stylesheet" href="/assets/css/components.css?v=4">
   <link rel="stylesheet" href="/assets/css/home.css?v=3">
-  <link rel="stylesheet" href="/assets/css/pages.css?v=3">
+  <link rel="stylesheet" href="/assets/css/pages.css?v=4">
   <!-- [PLACEHOLDER: favicon] belum tersedia -->
 
   <script src="/assets/data/site-data.js?v=3"></script>
@@ -83,7 +83,7 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="Jejak halaman"><ol><li><a href="/">Beranda</a></li><li aria-current="page">Kelas Publik</li></ol></nav>
         <h1 id="judul-halaman">Kelas Publik</h1>
-        <p class="page-hero__lead">Lihat informasi kelas publik dan status pendaftarannya. Saat ini pendaftaran untuk seluruh kelas yang tercantum telah ditutup.</p>
+        <p class="page-hero__lead">Temukan program pengembangan kompetensi, pelajari detail kelas, dan lihat informasi pendaftaran langsung di halaman masing-masing program.</p>
         <div class="page-hero__actions">
           <a class="btn btn--light" href="https://wa.me/628976770480" data-wa="publik"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="/assets/img/icons/sprite.svg#i-wa"></use></svg>Tanya via WhatsApp</a>
           <a class="btn btn--outline-light" href="/training-programs/">Lihat Program Pelatihan</a>
@@ -95,10 +95,10 @@
       <div class="container">
         <div class="section__head">
           <h2 id="jadwal-judul">Jadwal Kelas</h2>
-          <p class="section__lead">Seluruh kelas yang tercantum saat ini berstatus Pendaftaran Ditutup.</p>
+          <p class="section__lead">Pilih kelas untuk melihat informasi lengkap, materi, persyaratan, dan pendaftaran.</p>
         </div>
         <!-- Daftar kelas dibuat otomatis dari assets/data/classes-data.js -->
-        <div class="classes" data-classes data-group="status">
+        <div class="classes" data-classes data-group="status" data-program-type="Public Class">
           <div class="classes__empty">
             <h3>Jadwal kelas terbaru segera diumumkan</h3>
             <p>Hubungi kami untuk informasi kelas publik.</p>
@@ -114,9 +114,9 @@
           <h2 id="daftar-judul">Informasi Pendaftaran</h2>
         </div>
         <ol class="how">
-          <li><h3>Pendaftaran ditutup</h3><p>Seluruh kelas yang tercantum saat ini tidak menerima pendaftaran baru.</p></li>
-          <li><h3>Tanyakan jadwal berikutnya</h3><p>Hubungi tim SSA melalui WhatsApp untuk menanyakan rencana kelas berikutnya.</p></li>
-          <li><h3>Pantau pembaruan</h3><p>Informasi kelas publik berikutnya akan diperbarui melalui website SSA.</p></li>
+          <li><h3>Pilih kelas</h3><p>Buka halaman detail untuk membaca informasi lengkap setiap program.</p></li>
+          <li><h3>Pelajari detail program</h3><p>Periksa jadwal, materi, persyaratan, trainer, dan informasi biaya.</p></li>
+          <li><h3>Daftar melalui formulir</h3><p>Jika pendaftaran dibuka, isi Google Form langsung pada halaman detail kelas.</p></li>
         </ol>
         <div class="callout">
           <p><strong>Arti status kelas</strong></p>
@@ -162,7 +162,7 @@
 
   <script src="/assets/data/classes-data.js?v=5" defer></script>
   <script src="/assets/data/media-data.js?v=3" defer></script>
-  <script src="/assets/js/classes.js?v=4" defer></script>
+  <script src="/assets/js/classes.js?v=8" defer></script>
   <script src="/assets/js/main.js?v=3" defer></script>
   <script src="/assets/js/pixel.js?v=4" defer></script>
 </body>
