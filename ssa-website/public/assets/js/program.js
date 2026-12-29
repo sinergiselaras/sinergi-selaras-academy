@@ -1,7 +1,8 @@
 /* Dynamic SSA program landing page. Content is read from the published Portal API. */
 (function () {
   'use strict';
-  var API = 'https://ssa-backend-production-acabdd0d.up.railway.app';
+  var host = window.location.hostname || '';
+  var API = window.SSA_API_BASE || ((host.indexOf('feature-webinar-landing-page') >= 0 || host.indexOf('staging') >= 0) ? 'https://ssa-backend-staging-staging.up.railway.app' : 'https://ssa-backend-production-acabdd0d.up.railway.app');
   var SSA = window.SSA || {};
   var root = document.querySelector('[data-program-root]');
   if (!root) return;
