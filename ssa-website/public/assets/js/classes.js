@@ -83,6 +83,7 @@
         price: text(item.price), priceNote: text(item.priceNote),
         registrationUrl: url, featured: item.featured === true,
         hasLandingPage: item.hasLandingPage === true,
+        landingPage: item.landingPage || item.landing_page || {},
         whatsappMessage: text(item.whatsappMessage), order: index
       };
     } catch (e) {
@@ -138,6 +139,27 @@
     return h;
   }
 
+  function jakartaTodayKey() {
+    var parts = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()), map = {};
+    parts.forEach(function (p) { map[p.type] = p.value; });
+    return map.year + '-' + map.month + '-' + map.day;
+  }
+  function promoIsActive(normal, promo, name, start, end, forever) {
+    if (!name || !promo || !normal) return false;
+    var amount = function (v) { var n = String(v || '').replace(/[^0-9]/g, ''); return n ? Number(n) : 0; };
+    if (!(amount(promo) > 0 && amount(normal) > amount(promo))) return false;
+    if (forever === true) return true;
+    var today = jakartaTodayKey();
+    return /^\d{4}-\d{2}-\d{2}$/.test(start || '') && /^\d{4}-\d{2}-\d{2}$/.test(end || '') && start <= end && today >= start && today <= end;
+  }
+  function cardPrice(c) {
+    var lp = c.landingPage || {}, normal = lp.normal_price || c.price || '', promo = lp.promo_price || '';
+    var active = promoIsActive(normal, promo, lp.promo_name, lp.promo_start_date, lp.promo_end_date, lp.promo_forever);
+    function money(value) { var s = text(value); return /^rp\s*/i.test(s) ? s : (s ? 'Rp ' + s : ''); }
+    if (active) return '<span class="class-card__promo-name">' + esc(lp.promo_name) + '</span><del>' + esc(money(normal)) + '</del><strong>' + esc(money(promo)) + '</strong>';
+    return normal ? '<strong>' + esc(money(normal)) + '</strong>' : 'Hubungi kami untuk informasi harga';
+  }
+
   function card(c, hl) {
     hl = hl || 3;
     var st = STATUS[c.status];
@@ -149,7 +171,7 @@
     meta += '<li>' + icon('calendar') + '<span>' + esc(c.dateText || dateFallback) + (c.timeText ? ', ' + esc(c.timeText) : '') + '</span></li>';
     var loc = c.location + (c.mode ? (c.location ? ' (' : '') + c.mode + (c.location ? ')' : '') : '');
     if (loc) meta += '<li>' + icon('pin') + '<span>' + esc(loc) + '</span></li>';
-    meta += '<li>' + icon('tag') + '<span>' + esc(c.price ? c.price + (c.priceNote ? ' ' + c.priceNote : '') : 'Hubungi kami untuk informasi harga') + '</span></li>';
+    meta += '<li class="class-card__price">' + icon('tag') + '<span>' + cardPrice(c) + (c.priceNote ? '<small>' + esc(c.priceNote) + '</small>' : '') + '</span></li>';
     return '<article class="class-card class-card--' + c.status + '">' +
       '<div class="class-card__media">' + media + '</div>' +
       '<div class="class-card__body">' +
