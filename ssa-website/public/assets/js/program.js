@@ -74,7 +74,7 @@
       start <= end && jakartaToday() >= start && jakartaToday() <= end;
   }
   function priceBlock(data, lp) {
-    var html = '', normal = lp.normal_price || data.price || '', promo = lp.promo_price || '';
+    var html = '', normal = lp.normal_price || '', promo = lp.promo_price || '';
     var mainActive = !!(promo && lp.promo_name && (lp.promo_forever === true || validPromoDates(lp.promo_start_date, lp.promo_end_date)) &&
       numericPrice(promo) > 0 && numericPrice(normal) > numericPrice(promo));
     if (normal || promo) {
