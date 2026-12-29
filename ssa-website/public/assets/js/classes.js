@@ -207,9 +207,15 @@
   }
 
   var all = loadAll();
+  function isWebinar(item) {
+    var type = text(item && (item.programType || item.program_type)).toLowerCase();
+    var slug = text(item && item.slug);
+    var title = text(item && item.title);
+    return type === 'webinar' || /^webinar(?:-|$)/i.test(slug) || /^webinar(?:\\b|\\s|:|-)/i.test(title);
+  }
   var boxes = document.querySelectorAll('[data-classes]');
   var requestedType = (boxes[0] && boxes[0].getAttribute('data-program-type')) || 'Public Class';
-  var initial = requestedType === 'Webinar' ? [] : all;
+  var initial = requestedType === 'Webinar' ? [] : all.filter(function (item) { return !isWebinar(item); });
   SSA.classes = {
     all: initial,
     find: function (slug) { for (var i = 0; i < initial.length; i++) if (initial[i].slug === slug) return initial[i]; return null; },
@@ -267,7 +273,7 @@
       var slugs = {}, managedSlugs = {};
       remote.forEach(function (item) { slugs[item.slug] = true; });
       managed.forEach(function (item) { if (item && item.slug) managedSlugs[item.slug] = true; });
-      var combined = (requestedType === 'Webinar' ? [] : all.filter(function (item) { return !managedSlugs[item.slug] && !slugs[item.slug]; })).concat(remote);
+      var combined = (requestedType === 'Webinar' ? [] : initial.filter(function (item) { return !managedSlugs[item.slug] && !slugs[item.slug]; })).concat(remote);
       SSA.classes.all = combined;
       SSA.classes.find = function (slug) {
         for (var i = 0; i < combined.length; i++) if (combined[i].slug === slug) return combined[i];
