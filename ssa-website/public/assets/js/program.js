@@ -75,11 +75,11 @@
   }
   function priceBlock(data, lp) {
     var html = '', normal = lp.normal_price || data.price || '', promo = lp.promo_price || '';
-    var active = !!(promo && lp.promo_name && validPromoDates(lp.promo_start_date, lp.promo_end_date) &&
+    var mainActive = !!(promo && lp.promo_name && (lp.promo_forever === true || validPromoDates(lp.promo_start_date, lp.promo_end_date)) &&
       numericPrice(promo) > 0 && numericPrice(normal) > numericPrice(promo));
     if (normal || promo) {
       html += '<div class="landing-price-main">';
-      if (active) {
+      if (mainActive) {
         html += '<span class="landing-price-promo-name">' + esc(lp.promo_name) + '</span><del>' + esc(priceText(normal)) + '</del><strong>' + esc(priceText(promo)) + '</strong>';
         if (lp.promo_quota) html += '<small>Kuota promo: ' + esc(lp.promo_quota) + '</small>';
       } else if (normal) {
@@ -87,14 +87,23 @@
       }
       html += '</div>';
     }
-    list(lp.price_packages).forEach(function (line) {
-      var p = String(line).split('|').map(function (v) { return v.trim(); });
-      var name = p[0] || '', base = p[1] || '', promoName = p[2] || '', promoValue = p[3] || '', start = p[4] || '', end = p[5] || '', quota = p[6] || '';
-      if (!name && !base) return;
-      var promoActive = !!(promoName && promoValue && validPromoDates(start, end) && numericPrice(base) > numericPrice(promoValue) && numericPrice(promoValue) > 0);
-      html += '<div class="landing-price-package"><b>' + esc(name || 'Paket') + '</b>';
-      if (promoActive) html += '<span class="landing-price-promo-name">' + esc(promoName) + '</span><del>' + esc(priceText(base)) + '</del><strong>' + esc(priceText(promoValue)) + '</strong>' + (quota ? '<small>Kuota: ' + esc(quota) + '</small>' : '');
+    var packages = Array.isArray(lp.price_packages_v2) ? lp.price_packages_v2 : [];
+    if (!packages.length && lp.price_packages) {
+      packages = list(lp.price_packages).map(function (line) {
+        var p = String(line).split('|').map(function (v) { return v.trim(); });
+        return {name:p[0] || '',normal_price:p[1] || '',promo_name:p[2] || '',promo_price:p[3] || '',promo_start_date:p[4] || '',promo_end_date:p[5] || '',promo_quota:p[6] || ''};
+      });
+    }
+    packages.forEach(function (p) {
+      p = p || {};
+      var name = text(p.name), base = p.normal_price || '', promoName = text(p.promo_name), promoValue = p.promo_price || '';
+      if (!name && !base && !p.description) return;
+      var promoActive = !!(promoName && promoValue && (p.promo_forever === true || validPromoDates(p.promo_start_date, p.promo_end_date)) &&
+        numericPrice(base) > numericPrice(promoValue) && numericPrice(promoValue) > 0);
+      html += '<div class="landing-price-package">' + (name ? '<b>' + esc(name) + '</b>' : '');
+      if (promoActive) html += '<span class="landing-price-promo-name">' + esc(promoName) + '</span><del>' + esc(priceText(base)) + '</del><strong>' + esc(priceText(promoValue)) + '</strong>' + (p.promo_quota ? '<small>Kuota: ' + esc(p.promo_quota) + '</small>' : '');
       else if (base) html += '<strong>' + esc(priceText(base)) + '</strong>';
+      if (p.description) html += '<small class="landing-price-description">' + esc(p.description) + '</small>';
       html += '</div>';
     });
     return html;
