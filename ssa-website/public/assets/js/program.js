@@ -156,7 +156,7 @@
       if (lp.show_learning_outcomes) sections += accordion('Learning Outcomes', bullets(lp.learning_outcomes || data.objectives));
       if (lp.show_syllabus) sections += accordion('Silabus & Materi', paragraphs(lp.syllabus));
       if (lp.show_requirements) sections += accordion('Persyaratan Peserta', bullets(lp.requirements));
-      if (lp.show_methods) sections += accordion('Metode Pelatihan', bullets(lp.methods));
+      if (lp.show_methods) sections += accordion('Metode Pelatihan', bullets(list(lp.methods).concat(list(lp.methods_other))));
       if (lp.show_faq) sections += accordion('Frequently Asked Questions', paragraphs(lp.faq));
       list(lp.custom_sections).forEach(function (line) {
         var parts = String(line).split('|');
