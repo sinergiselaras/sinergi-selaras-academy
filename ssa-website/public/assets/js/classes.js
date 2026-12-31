@@ -148,20 +148,27 @@
     parts.forEach(function (p) { map[p.type] = p.value; });
     return map.year + '-' + map.month + '-' + map.day;
   }
+  function validPromoDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) return false;
+    var d = new Date(value + 'T00:00:00');
+    return !Number.isNaN(d.getTime()) && d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') === value;
+  }
   function promoIsActive(normal, promo, name, start, end, forever) {
-    if (!name || !promo || !normal) return false;
     var amount = function (v) { var n = String(v || '').replace(/[^0-9]/g, ''); return n ? Number(n) : 0; };
-    if (!(amount(promo) > 0 && amount(normal) > amount(promo))) return false;
-    if (forever === true) return true;
+    var promoAmount = amount(promo), normalAmount = amount(normal);
+    if (!name || !promoAmount || (normalAmount && promoAmount >= normalAmount)) return false;
+    if (forever === true || String(forever).toLowerCase() === 'true') return true;
+    if ((start && !validPromoDate(start)) || (end && !validPromoDate(end))) return false;
+    if (start && end && start > end) return false;
     var today = jakartaTodayKey();
-    return /^\d{4}-\d{2}-\d{2}$/.test(start || '') && /^\d{4}-\d{2}-\d{2}$/.test(end || '') && start <= end && today >= start && today <= end;
+    return (!start || today >= start) && (!end || today <= end);
   }
   function cardPrice(c) {
-    var lp = c.landingPage || {}, normal = lp.normal_price || c.price || '', promo = lp.promo_price || '';
+    var lp = c.landingPage || {}, normal = lp.normal_price || '', promo = lp.promo_price || '', fallback = normal || c.price || '';
     var active = promoIsActive(normal, promo, lp.promo_name, lp.promo_start_date, lp.promo_end_date, lp.promo_forever);
     function money(value) { var s = text(value); return /^rp\s*/i.test(s) ? s : (s ? 'Rp ' + s : ''); }
-    if (active) return '<span class="class-card__promo-name">' + esc(lp.promo_name) + '</span><del>' + esc(money(normal)) + '</del><strong>' + esc(money(promo)) + '</strong>';
-    return normal ? '<strong>' + esc(money(normal)) + '</strong>' : 'Hubungi kami untuk informasi harga';
+    if (active) return '<span class="class-card__promo-name">' + esc(lp.promo_name) + '</span>' + (normal ? '<del>' + esc(money(normal)) + '</del>' : '') + '<strong>' + esc(money(promo)) + '</strong>';
+    return fallback ? '<strong>' + esc(money(fallback)) + '</strong>' : 'Hubungi kami untuk informasi harga';
   }
 
   function card(c, hl) {

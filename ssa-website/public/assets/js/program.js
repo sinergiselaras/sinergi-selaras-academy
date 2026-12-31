@@ -70,18 +70,22 @@
     var d = new Date(value + 'T00:00:00');
     return !Number.isNaN(d.getTime()) && d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') === value;
   }
-  function validPromoDates(start, end) {
-    return validIsoDate(start) && validIsoDate(end) &&
-      start <= end && jakartaToday() >= start && jakartaToday() <= end;
+  function promoIsActive(normal, promo, name, start, end, forever) {
+    var promoAmount = numericPrice(promo), normalAmount = numericPrice(normal);
+    if (!name || !promoAmount || (normalAmount && promoAmount >= normalAmount)) return false;
+    if (forever === true || String(forever).toLowerCase() === 'true') return true;
+    if ((start && !validIsoDate(start)) || (end && !validIsoDate(end))) return false;
+    if (start && end && start > end) return false;
+    var today = jakartaToday();
+    return (!start || today >= start) && (!end || today <= end);
   }
   function priceBlock(data, lp) {
     var html = '', normal = lp.normal_price || '', promo = lp.promo_price || '';
-    var mainActive = !!(promo && lp.promo_name && (lp.promo_forever === true || validPromoDates(lp.promo_start_date, lp.promo_end_date)) &&
-      numericPrice(promo) > 0 && numericPrice(normal) > numericPrice(promo));
+    var mainActive = promoIsActive(normal, promo, lp.promo_name, lp.promo_start_date, lp.promo_end_date, lp.promo_forever);
     if (normal || promo) {
       html += '<div class="landing-price-main">';
       if (mainActive) {
-        html += '<span class="landing-price-promo-name">' + esc(lp.promo_name) + '</span><del>' + esc(priceText(normal)) + '</del><strong>' + esc(priceText(promo)) + '</strong>';
+        html += '<span class="landing-price-promo-name">' + esc(lp.promo_name) + '</span>' + (normal ? '<del>' + esc(priceText(normal)) + '</del>' : '') + '<strong>' + esc(priceText(promo)) + '</strong>';
         if (lp.promo_quota) html += '<small>Kuota promo: ' + esc(lp.promo_quota) + '</small>';
       } else if (normal) {
         html += '<strong>' + esc(priceText(normal)) + '</strong>';
@@ -99,10 +103,9 @@
       p = p || {};
       var name = text(p.name), base = p.normal_price || '', promoName = text(p.promo_name), promoValue = p.promo_price || '';
       if (!name && !base && !p.description) return;
-      var promoActive = !!(promoName && promoValue && (p.promo_forever === true || validPromoDates(p.promo_start_date, p.promo_end_date)) &&
-        numericPrice(base) > numericPrice(promoValue) && numericPrice(promoValue) > 0);
+      var promoActive = promoIsActive(base, promoValue, promoName, p.promo_start_date, p.promo_end_date, p.promo_forever);
       html += '<div class="landing-price-package">' + (name ? '<b>' + esc(name) + '</b>' : '');
-      if (promoActive) html += '<span class="landing-price-promo-name">' + esc(promoName) + '</span><del>' + esc(priceText(base)) + '</del><strong>' + esc(priceText(promoValue)) + '</strong>' + (p.promo_quota ? '<small>Kuota: ' + esc(p.promo_quota) + '</small>' : '');
+      if (promoActive) html += '<span class="landing-price-promo-name">' + esc(promoName) + '</span>' + (base ? '<del>' + esc(priceText(base)) + '</del>' : '') + '<strong>' + esc(priceText(promoValue)) + '</strong>' + (p.promo_quota ? '<small>Kuota: ' + esc(p.promo_quota) + '</small>' : '');
       else if (base) html += '<strong>' + esc(priceText(base)) + '</strong>';
       if (p.description) html += '<small class="landing-price-description">' + esc(p.description) + '</small>';
       html += '</div>';
